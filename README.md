@@ -1,35 +1,26 @@
 # Pol Asper
 
-Building Node.js tooling for Stellar Soroban: event ingestion, XDR decoding, checkpointing, and RPC consistency.
+Node.js tooling for Stellar Soroban event ingestion.
 
-## Focus
+## [soroban-events](https://github.com/poaspergillus/soroban-events)
 
-- **Stack:** Node.js, TypeScript declarations, Stellar SDK / Soroban RPC, SQLite
-- **Interests:** reliable data ingestion, developer tooling, open-source infrastructure
-- **Open source:** contributor on Drips Stellar Wave; maintainer of the project below
-
-## Featured project
-
-### [soroban-events](https://github.com/poaspergillus/soroban-events)
-
-Windowed event streaming and XDR decoding for Soroban RPC — a Node.js library for retrieving, decoding, processing, storing, replaying, and exporting Soroban contract events, with at-least-once delivery semantics documented in the README.
-
-- Windowed retrieval and cursor pagination for large ledger ranges
-- Event-ID deduplication and durable checkpointing
-- Backfill, historical replay, and backfill/live handoff protection
-- Ledger consistency tracking and RPC endpoint divergence recovery
-- RPC failover, circuit breaking, and adaptive retries
-- Memory and SQLite event stores, filtering, querying, and JSONL/CSV export
-- CLI commands for status, backfill, replay, and health inspection
-- TypeScript declarations included
+Reliable Soroban event streaming for Node.js: checkpoints, backfill, dedupe, retries, SEP-41 decoding, SQLite and Postgres stores, watch and doctor CLI, and a verify command that compares stored event IDs against RPC.
 
 ```bash
 npm install soroban-events
 ```
 
-Requires Node.js 22.12.0 or newer (SQLite storage: 22.13.0 or newer). Contributions, bug reports, and feature proposals are welcome in the repository.
+Proof, not promises:
+- Mock loss test, seeds 1 to 5: 0 missing events under kills, 500s, 429s and socket drops, with a broken adapter control that must fail.
+- Mainnet kill and resume run: 88,029 unique events, checkpoint resumed after kill.
+- Mainnet verify run: 3,843 expected, 3,843 stored, 0 missing.
+- 434 tests, live testnet check every 6 hours.
+
+Status: experimental, at-least-once delivery. Your handler must be idempotent. See the repository README for limits.
+
+Paid support: ingestion review, setup and monthly support are listed in the repository README.
 
 ## Contact
 
+- Email: poloniumaspergillus@proton.me
 - GitHub: [@poaspergillus](https://github.com/poaspergillus)
-- Email: [poloniumaspergillus@proton.me](mailto:poloniumaspergillus@proton.me) — integration and consulting enquiries welcome
